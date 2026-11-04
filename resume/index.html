@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<!--
+  NGUYEN DUC CHIEN - Skill sheet
+
+  How to update:
+  - Each block of content is marked with a "===== SECTION =====" comment.
+  - Add a new project: copy the TEMPLATE in the WORK HISTORY section,
+    paste it at the top of the list (newest first), and fill in the text.
+  - Values that go stale over time: age, years in Japan, years of experience (HEADER / PROFILE).
+  - Styles live in <style> below; you normally don't need to touch them.
+-->
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NGUYEN DUC CHIEN — フルスタックエンジニア</title>
+<style>
+  /* ---------- Base ---------- */
+  :root {
+    --ink: #1c1c1e;
+    --sub: #6b7280;
+    --faint: #9aa1ab;
+    --line: #e5e7eb;
+    --line-dark: #1c1c1e;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, -apple-system, sans-serif;
+    color: var(--ink);
+    background: #fff;
+    font-size: 14.5px;
+    line-height: 1.85;
+    max-width: 740px;
+    margin: 0 auto;
+    padding: 56px 24px 64px;
+  }
+  a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: #c4c9d1;
+  }
+  a:hover { text-decoration-color: var(--ink); }
+
+  .print-link { text-align: right; font-size: 12px; margin-bottom: 28px; }
+  .print-link button {
+    background: none;
+    border: none;
+    font: inherit;
+    color: var(--sub);
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: #c4c9d1;
+  }
+
+  /* ---------- Header ---------- */
+  .label { font-size: 11px; letter-spacing: .32em; color: var(--faint); font-weight: 600; }
+  h1 { font-size: 27px; font-weight: 700; letter-spacing: .04em; margin-top: 10px; }
+  .kana { font-size: 13px; color: var(--sub); margin-top: 2px; }
+  .role { font-size: 15px; margin-top: 14px; }
+  .meta {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line-dark);
+    font-size: 13px;
+    color: var(--sub);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 0;
+  }
+  .meta.links-row { border-top: none; margin-top: 2px; padding-top: 0; }
+  .meta span::after { content: "／"; margin: 0 10px; color: #d1d5db; }
+  .meta span:last-child::after { content: ""; }
+  .meta b { color: var(--ink); font-weight: 600; }
+
+  /* ---------- Sections ---------- */
+  section { margin-top: 44px; }
+  h2 {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .22em;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line-dark);
+    margin-bottom: 16px;
+  }
+  h2 small { letter-spacing: .18em; color: var(--faint); font-weight: 600; margin-left: 10px; font-size: 10.5px; }
+  p.lead { font-size: 14.5px; }
+  .note { font-size: 12.5px; color: var(--sub); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 44px; }
+
+  /* ---------- Skills ---------- */
+  .row { display: flex; gap: 20px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+  .row:last-child { border-bottom: none; }
+  dt { flex: 0 0 108px; font-weight: 600; font-size: 13px; padding-top: 1px; }
+  dd { flex: 1; font-size: 13.5px; color: #33373d; }
+  dd b { color: var(--ink); }
+
+  /* ---------- Simple lists (qualifications, roles) ---------- */
+  ul.qual { list-style: none; font-size: 13.5px; }
+  ul.qual li { padding: 5px 0; border-bottom: 1px solid var(--line); }
+  ul.qual li:last-child { border-bottom: none; }
+
+  /* ---------- Projects ---------- */
+  .proj { padding: 18px 0 16px; border-bottom: 1px solid var(--line); }
+  .proj:last-child { border-bottom: none; }
+  .proj-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; }
+  .proj-title { font-size: 15px; font-weight: 700; }
+  .proj-role { font-size: 12px; color: var(--sub); }
+  .proj-period { margin-left: auto; font-size: 12.5px; color: var(--sub); white-space: nowrap; }
+  .proj ul { list-style: none; margin-top: 6px; }
+  .proj ul li { font-size: 13.5px; color: #33373d; padding-left: 15px; position: relative; margin-top: 2px; }
+  .proj ul li::before { content: "–"; position: absolute; left: 0; color: var(--faint); }
+  .proj .result { font-size: 13px; margin-top: 8px; color: #33373d; }
+  .proj .result b { font-weight: 600; }
+  .proj-foot { margin-top: 8px; font-size: 12px; color: var(--faint); }
+
+  /* ---------- Portfolio ---------- */
+  ul.links { list-style: none; font-size: 13.5px; }
+  ul.links li { padding: 7px 0; border-bottom: 1px solid var(--line); }
+  ul.links li:last-child { border-bottom: none; }
+  ul.links .desc { color: var(--sub); font-size: 12.5px; }
+
+  /* ---------- Mobile ---------- */
+  @media (max-width: 620px) {
+    body { padding: 36px 18px 48px; }
+    .two { grid-template-columns: 1fr; }
+    .proj-period { margin-left: 0; }
+    dt { flex-basis: 88px; }
+  }
+
+  /* ---------- Print ---------- */
+  @media print {
+    body { padding: 0; font-size: 12.5px; max-width: none; }
+    .print-link { display: none; }
+    section { margin-top: 30px; }
+    .proj { break-inside: avoid; }
+    @page { size: A4; margin: 14mm; }
+  }
+</style>
+</head>
+<body>
+
+
+<!-- ===== HEADER ===== -->
+<header>
+  <div class="label">SKILL SHEET</div>
+  <h1>NGUYEN DUC CHIEN</h1>
+  <div class="kana">グェン・ドゥック・チェン（35歳）</div>
+  <p class="role">フルスタックエンジニア ― Ruby on Rails / Vue.js・React（TypeScript） / AWS</p>
+
+  <div class="meta">
+    <span><b>最寄駅</b> 浦和駅</span>
+    <span><b>在留資格</b> 永住者</span>
+    <span><b>来日</b> 2014年（在住12年）</span>
+    <span><b>学歴</b> ハノイ工科大学卒</span>
+    <span><b>形態</b> 2022年〜 フリーランス</span>
+  </div>
+  <div class="meta links-row">
+    <span><b>GitHub</b> <a href="https://github.com/chienkira">github.com/chienkira</a></span>
+    <span><b>Blog</b> <a href="https://chienkira.github.io/blog/">chienkira.github.io/blog</a></span>
+  </div>
+</header>
+
+
+<!-- ===== PROFILE ===== -->
+<section>
+  <h2>自己PR<small>PROFILE</small></h2>
+  <p class="lead">
+    日本でのWebサービス開発経験11年以上、フリーランスとして4年以上活動しています。
+    強みは、Ruby on Railsを軸に、バックエンド、フロントエンド（Vue.js / React）、
+    AWSのインフラ構築・運用まで一貫して担える対応範囲の広さです。
+    要件整理から運用・保守まで各工程の実務経験があり、新規開発・既存改修のいずれでも早期に戦力化できます。
+  </p>
+  <p class="lead">
+    フロントエンドではReactとTypeScriptを組み合わせた開発を得意としています。
+    外部連携、性能改善、多言語化、CI/CD・IaCなど、汎用的な課題にも幅広く対応してきました。
+  </p>
+  <p class="lead">
+    JLPT N1を保有し、日本語での仕様確認や提案に支障はありません。
+    リモートでも報連相を密にし、進捗と課題を見える化しながら進めます。
+  </p>
+</section>
+
+
+<!-- ===== SKILLS ===== -->
+<section>
+  <h2>スキル<small>SKILLS</small></h2>
+  <dl>
+    <div class="row">
+      <dt>言語</dt>
+      <dd><b>Ruby</b>、<b>JavaScript</b>、<b>TypeScript</b>、Python、PHP、C#、HTML / CSS</dd>
+    </div>
+    <div class="row">
+      <dt>フレームワーク</dt>
+      <dd><b>Ruby on Rails</b>、<b>Vue.js</b>、<b>React</b>（TypeScript併用）、Next.js、Node.js、GraphQL、Yii、.NET MVC</dd>
+    </div>
+    <div class="row">
+      <dt>データベース</dt>
+      <dd><b>PostgreSQL</b>、<b>MySQL</b>、DynamoDB、SQL Server、Elasticsearch</dd>
+    </div>
+    <div class="row">
+      <dt>AWS</dt>
+      <dd><b>ECS</b>、<b>EKS</b>、<b>EC2</b>、Lambda、API Gateway、S3、RDS、SQS、Athena、CloudFront、CodeBuild / CodePipeline</dd>
+    </div>
+    <div class="row">
+      <dt>IaC・ツール</dt>
+      <dd><b>Docker</b>、<b>Terraform</b>、<b>CloudFormation</b>、Serverless Framework、Datadog、SendGrid、CircleCI、Vagrant</dd>
+    </div>
+    <div class="row">
+      <dt>担当工程</dt>
+      <dd>要件定義、基本設計、詳細設計、実装・単体テスト、結合テスト、総合テスト、運用・保守</dd>
+    </div>
+    <div class="row">
+      <dt>得意領域</dt>
+      <dd>認証・認可（OAuth / OIDC）、外部API連携、React × TypeScriptによるSPA開発、多言語化・グローバル化、パフォーマンス改善、CI/CD・IaC</dd>
+    </div>
+  </dl>
+</section>
+
+
+<!-- ===== QUALIFICATIONS + ROLES (2 columns) ===== -->
+<div class="two">
+  <section>
+    <h2>資格<small>QUALIFICATIONS</small></h2>
+    <ul class="qual">
+      <li>日本語能力試験（JLPT）N1 合格</li>
+      <li>AWS 認定ソリューションアーキテクト ― アソシエイト</li>
+      <li>基本情報技術者試験（ITPEC FE）合格</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>対応可能な役割<small>ROLES</small></h2>
+    <ul class="qual">
+      <li>SE / フルスタック開発</li>
+      <li>DevOps・SRE（環境構築、CI/CD、コンテナ移行）</li>
+    </ul>
+  </section>
+</div>
+
+
+<!-- ===== WORK HISTORY (newest first) ===== -->
+<section>
+  <h2>職務経歴<small>WORK HISTORY</small></h2>
+  <p class="note">直近の案件から記載（2022年以降はフリーランス、それ以前は会社員として従事）</p>
+
+  <!--
+    TEMPLATE - copy this block to add a new project.
+    The "result" line is optional (label can be 成果 or 工夫).
+
+  <article class="proj">
+    <div class="proj-head">
+      <span class="proj-title">Project name</span>
+      <span class="proj-role">SE（業務委託）</span>
+      <span class="proj-period">20XX年X月 〜 20XX年X月（Xヶ月）</span>
+    </div>
+    <ul>
+      <li>Task 1</li>
+      <li>Task 2</li>
+    </ul>
+    <p class="result"><b>成果</b> ― Result text</p>
+    <p class="proj-foot">Tech stack ― 体制：Team size</p>
+  </article>
+  -->
+
+  <article class="proj">
+    <div class="proj-head">
+      <span class="proj-title">フリーランス向け契約・発注・請求管理SaaS</span>
+      <span class="proj-role">SE（業務委託）</span>
+      <span class="proj-period">2026年1月 〜 現在</span>
+    </div>
+    <ul>
+      <li>外部SaaS連携の認証方式を、企業共通トークン（OAuth）からユーザー個別トークン（OIDC）へ移行する基盤設計・実装</li>
+      <li>アクセスのたびに外部APIへ問い合わせていたマスタデータを、自DBで保持・同期する仕組みを新設</li>
+    </ul>
+    <p class="result"><b>成果</b> <br/>操作者ごとの権限に基づく適切な認可制御を実現<br/>外部API依存をDB参照型へ置き換え、画面表示のパフォーマンスも改善</p>
+    <p class="proj-foot">Ruby / Rails / JavaScript / PostgreSQL / AWS EKS / Datadog / Docker ― 体制：リーダー1名、SE 4名、デザイナー1名</p>
+  </article>
+
+  <article class="proj">
+    <div class="proj-head">
+      <span class="proj-title">組織診断サーベイシステム グローバル化対応</span>
+      <span class="proj-role">SE（業務委託）</span>
+      <span class="proj-period">2024年9月 〜 2025年12月（16ヶ月）</span>
+    </div>
+    <ul>
+      <li>多言語化（i18n）およびタイムゾーン差異への対応を設計・実装</li>
+      <li>新言語追加の工数削減を目的に、翻訳管理とコード構造をリファクタリング</li>
+      <li>SendGridのメールテンプレートをアプリケーション側で一元管理できる仕組みを整備</li>
+    </ul>
+    <p class="result"><b>成果</b><br/>新言語追加時の修正範囲を最小化し、追加工数を約50％削減<br/>属人性を排除し、誰でも追加できる仕組みを実現</p>
+    <p class="proj-foot">Ruby / Rails / Vue.js / MySQL / AWS EKS / SendGrid ― 体制：リーダー1名、SE 3名、デザイナー1名</p>
+  </article>
+
+  <article class="proj">
+    <div class="proj-head">
+      <span class="proj-title">飲食店向け集客・予約管理システム</span>
+      <span class="proj-role">SE（業務委託）</span>
+      <span class="proj-period">2022年10月 〜 2024年8月（23ヶ月）</span>
+    </div>
+    <ul>
+      <li>予約管理機能および顧客情報管理画面の設計・開発</li>
+      <li>Instagram / GoogleとのAPI連携を実装し、店舗の集客導線を強化</li>
+      <li>開発環境の構築からリリースまで一貫して対応（Rails＋Vue.js構成）</li>
+    </ul>
+    <p class="result"><b>工夫</b><br/>Reserve with Google連携により、Googleマップから直接予約できる導線を実装<br/>店舗スタッフが直感的に操作できる情報整理と操作導線を設計</p>
+    <p class="proj-foot">Ruby / Rails / Vue.js / MySQL / AWS EC2 / Docker ― 体制：リーダー1名、SE 7名、デザイナー2名</p>
+  </article>
+
+  <article class="proj">
+    <div class="proj-head">
+      <span class="proj-title">セミナー情報ポータルサイト</span>
+      <span class="proj-role">SE</span>
+      <span class="proj-period">2022年3月 〜 2022年9月（7ヶ月）</span>
+    </div>
+    <ul>
+      <li>セミナー情報を集約・検索できるポータルサイトの画面およびAPI設計・開発</li>
+      <li>複数の外部サイトから情報を自動取得・更新するクローラーを実装</li>
+      <li>SSRとSEO対策による検索流入の最適化、GraphQLでのAPI設計・実装</li>
+    </ul>
+    <p class="proj-foot">TypeScript / Next.js / Python / GraphQL / DynamoDB / AppSync / Elasticsearch / Docker ― 体制：リーダー1名、SE 5名、デザイナー1名</p>
+  </article>
+
+  <article class="proj">
+    <div class="proj-head">
+      <span class="proj-title">コンテナ運用移行・CI/CD構築プロジェクト</span>
+      <span class="proj-role">SE（DevOps）</span>
+      <span class="proj-period">2021年9月 〜 2022年2月（6ヶ月）</span>
+    </div>
+    <ul>
+      <li>EC2上で稼働していた既存サービスをECS（Fargate）へ移行し、コンテナ運用環境を構築</li>
+      <li>CloudFormationによるインフラ自動構築テンプレートを作成・整備</li>
+      <li>CI/CDパイプラインの設計・構築を担当し、デプロイ効率と運用安定性の向上を実現</li>
+    </ul>
+    <p class="proj-foot">Ruby / Python / MySQL / AWS ECS / CodeBuild / CodePipeline / CodeDeploy / CloudFormation ― 体制：リーダー1名、SE 5名、デザイナー1名</p>
+  </article>
+
+  <article class="proj">
+    <div class="proj-head">
+      <span class="proj-title">飲食店検索・予約 LINEボット</span>
+      <span class="proj-role">SE</span>
+      <span class="proj-period">2020年4月 〜 2021年8月（17ヶ月）</span>
+    </div>
+    <ul>
+      <li>LINE Messaging APIを利用し、飲食店の検索・予約が可能なチャットボットを実装</li>
+      <li>Terraformを用いてAWS環境を構築</li>
+      <li>開発からリリースまで一貫して対応し、運用性と拡張性を考慮した設計を実現</li>
+    </ul>
+    <p class="proj-foot">Ruby / Rails / Vue.js / Python / AWS EC2・RDS・S3・Athena / Terraform / Docker ― 体制：リーダー1名、SE 4名、デザイナー2名</p>
+  </article>
+
+  <article class="proj">
+    <div class="proj-head">
+      <span class="proj-title">SNSマーケティング支援プラットフォーム</span>
+      <span class="proj-role">SE（SRE）</span>
+      <span class="proj-period">2019年1月 〜 2020年3月（15ヶ月）</span>
+    </div>
+    <ul>
+      <li>REST APIの設計（Swagger）および実装を担当</li>
+      <li>Blue-Greenデプロイのアーキテクチャ設計・構築により、安定したリリース運用を実現</li>
+    </ul>
+    <p class="proj-foot">Python / DynamoDB / Lambda / API Gateway / SQS / CloudFormation / Docker ― 体制：PM 1名、SE 6名、デザイナー1名</p>
+  </article>
+
+  <article class="proj">
+    <div class="proj-head">
+      <span class="proj-title">コスメ紹介・レビューサイト リニューアル</span>
+      <span class="proj-role">SE</span>
+      <span class="proj-period">2018年2月 〜 2018年12月（11ヶ月）</span>
+    </div>
+    <ul>
+      <li>APIの定義・実装を担当し、既存サイトのリニューアルを実施</li>
+      <li>GAS（Google Apps Script）を活用してアクセス解析レポートを自動作成</li>
+      <li>SEOを考慮したフロント実装およびサイトパフォーマンスの改善を実施</li>
+    </ul>
+    <p class="proj-foot">Ruby / Rails / JavaScript / MySQL / AWS EC2・RDS / Docker ― 体制：PM 1名、SE 4名、デザイナー1名</p>
+  </article>
+
+  <article class="proj">
+    <div class="proj-head">
+      <span class="proj-title">スーパーマーケット向け発注支援アプリ（PoC）</span>
+      <span class="proj-role">SE</span>
+      <span class="proj-period">2017年7月 〜 2018年1月（7ヶ月）</span>
+    </div>
+    <ul>
+      <li>クライアントとの要件整理および画面設計を担当</li>
+      <li>サーバーレスアーキテクチャを採用したPoCを作成</li>
+      <li>タブレット利用を前提としたUI設計を実施し、現場での操作性の向上を追求</li>
+    </ul>
+    <p class="proj-foot">Node.js / Vue.js / Framework7 / DynamoDB / Serverless Framework / API Gateway / Lambda ― 体制：7名（PM 1名）</p>
+  </article>
+
+  <article class="proj">
+    <div class="proj-head">
+      <span class="proj-title">ERP業務システム</span>
+      <span class="proj-role">SE</span>
+      <span class="proj-period">2016年3月 〜 2017年6月（16ヶ月）</span>
+    </div>
+    <ul>
+      <li>レガシー環境で稼働していた画面を、Backbone.js / React.jsを用いたSPA構成へリプレース</li>
+      <li>大量データを扱う画面のパフォーマンス改善（クエリ最適化）を実施</li>
+    </ul>
+    <p class="proj-foot">PHP / Yii / JavaScript / PostgreSQL / Backbone.js / React.js / Vagrant ― 体制：10名（PM 1名）</p>
+  </article>
+
+  <article class="proj">
+    <div class="proj-head">
+      <span class="proj-title">求人掲載・転職支援サービス</span>
+      <span class="proj-role">SE</span>
+      <span class="proj-period">2015年1月 〜 2016年2月（14ヶ月）</span>
+    </div>
+    <ul>
+      <li>不具合修正やUI調整などの運用・保守を担当</li>
+      <li>テスト仕様書の作成および結合テスト・総合テストを実施</li>
+    </ul>
+    <p class="proj-foot">C# / .NET MVC / JavaScript / SQL Server / jQuery ― 体制：PM 1名、SE 4名</p>
+  </article>
+</section>
+
+
+<!-- ===== PORTFOLIO ===== -->
+<section>
+  <h2>ポートフォリオ<small>PORTFOLIO</small></h2>
+  <ul class="links">
+    <li>
+      <a href="https://github.com/chienkira">GitHub ― github.com/chienkira</a><br>
+      <span class="desc">公開リポジトリ：rails-full-stack-template（Rails）、minimum-web-app-terraform-skeleton（Terraform）、kira-cli（Python）、tiny-chat（Next.js / Pusher）、musyc（React / Redux）など</span>
+    </li>
+    <li>
+      <a href="https://chienkira.github.io/blog/">技術ブログ ― chienkira.github.io/blog</a><br>
+      <span class="desc">AWS、Rails、Terraform、CI/CDなど、実務で得た知見を発信</span>
+    </li>
+  </ul>
+</section>
+
+</body>
+</html>
